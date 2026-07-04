@@ -1,0 +1,8 @@
+# Config gerado pelo setup é materializado por cada dev (rode ./setup.sh).
+# EXCEÇÃO: o harness (regras impostas) é versionado — é fonte de verdade do
+# time e roda na CI. O estado do loop (runtime) fica de fora.
+.opencode/*
+!.opencode/harness/
+.opencode/harness/state/
+node_modules/
+*.bak.*

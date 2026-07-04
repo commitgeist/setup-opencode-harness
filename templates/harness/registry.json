@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "description": "Registro de checks do harness. Cada check é um script com exit code. Adicionar um arquivo em checks/ + uma entrada aqui = nova regra IMPOSTA, sem tocar no plugin. Esta é a extensibilidade do harness.",
+  "phases": ["spec", "clarify", "plan", "tasks", "implement", "review", "idle"],
+  "checks": [
+    {
+      "id": "spec-exists",
+      "script": "10-spec-exists.sh",
+      "enabled": true,
+      "priority": 10,
+      "mode": "gate",
+      "on": ["write", "create"],
+      "blocking": true,
+      "description": "Bloqueia código de produção sem nenhuma spec no repo."
+    },
+    {
+      "id": "spec-approved",
+      "script": "20-spec-approved.sh",
+      "enabled": true,
+      "priority": 20,
+      "mode": "gate",
+      "on": ["write", "create", "edit"],
+      "blocking": true,
+      "description": "Exige spec+plano da spec ativa aprovados antes de implementar."
+    },
+    {
+      "id": "trace-comment",
+      "script": "30-trace-comment.sh",
+      "enabled": true,
+      "priority": 30,
+      "mode": "gate",
+      "on": ["write", "create"],
+      "blocking": true,
+      "description": "Exige comentário de rastreio 'Spec: docs/specs/NNNN-...' em código novo."
+    },
+    {
+      "id": "no-secrets",
+      "script": "40-no-secrets.sh",
+      "enabled": true,
+      "priority": 40,
+      "mode": "gate",
+      "on": ["write", "create", "edit"],
+      "blocking": true,
+      "description": "Bloqueia secrets hardcoded (AWS key, PEM, token, credencial literal)."
+    },
+    {
+      "id": "ac-coverage",
+      "script": "50-ac-coverage.sh",
+      "enabled": true,
+      "priority": 50,
+      "mode": "audit",
+      "on": [],
+      "blocking": false,
+      "description": "Todo AC-N da spec tem task correspondente. Rodado por /analyze e /validate-all."
+    },
+    {
+      "id": "task-has-test",
+      "script": "60-task-has-test.sh",
+      "enabled": true,
+      "priority": 60,
+      "mode": "audit",
+      "on": [],
+      "blocking": false,
+      "description": "Toda task referencia um teste. Rodado por /analyze e /validate-all."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# CI do setup-opencode-harness — setup é código, trata como código
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: |
+      sudo apt-get update -qq
+      sudo apt-get install -y -qq shellcheck jq bats
+    displayName: Instalar dependências
+
+  - script: bash -n setup.sh
+    displayName: Sintaxe (bash -n)
+
+  - script: shellcheck setup.sh
+    displayName: Lint (shellcheck)
+
+  - script: shellcheck templates/harness/lib/common.sh templates/harness/checks/*.sh
+    displayName: Lint dos checks do harness (shellcheck)
+
+  - script: bats tests/
+    displayName: Testes (bats)
